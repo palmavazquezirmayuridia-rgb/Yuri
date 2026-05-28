@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vázquez | Joyería Fina</title>
+    <!-- Google Fonts para tipografía de lujo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO (Paleta de lujo) --- */
+        :root {
+            --blanco: #ffffff;
+            --negro-profundo: #0a0a0a;
+            --negro-suave: #141414;
+            --dorado: #d4af37;
+            --dorado-brillante: #f3e5ab;
+            --gris-claro: #f8f9fa;
+            --gris-texto: #aaaaaa;
+            --fuente-titulo: 'Cinzel', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--blanco);
+            color: var(--negro-profundo);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: var(--fuente-titulo);
+            letter-spacing: 2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* --- HEADER & NAVEGACIÓN --- */
+        header {
+            background-color: var(--negro-profundo);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--dorado);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--blanco);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--dorado);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--blanco);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--dorado);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--blanco);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .nav-icons i:hover {
+            color: var(--dorado);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--blanco);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+
+        #inicio h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1.5s ease;
+        }
+
+        #inicio p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            color: var(--gris-texto);
+        }
+
+        .btn-gold {
+            background: transparent;
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            padding: 0.8rem 2.5rem;
+            font-family: var(--fuente-titulo);
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold:hover {
+            background: var(--dorado);
+            color: var(--negro-profundo);
+            box-shadow: 0 0 15px var(--dorado);
+        }
+
+        /* --- SECCIONES REUTILIZABLES --- */
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 2px;
+            background-color: var(--dorado);
+            margin: 1rem auto 0;
+        }
+
+        .bg-dark {
+            background-color: var(--negro-suave);
+            color: var(--blanco);
+        }
+
+        /* --- CATÁLOGO DE PRODUCTOS --- */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--negro-profundo);
+            font-family: var(--fuente-titulo);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: var(--transition);
+        }
+
+        .bg-dark .tab-btn { color: var(--gris-texto); }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: var(--dorado);
+            border-bottom: 2px solid var(--dorado);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--blanco);
+            border: 1px solid #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .bg-dark .product-card {
+            background: var(--negro-profundo);
+            border: 1px solid #222;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212,175,55,0.2);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--dorado);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-material {
+            font-size: 0.85rem;
+            color: var(--gris-texto);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-buy-btn {
+            width: 100%;
+            background-color: var(--negro-profundo);
+            color: var(--blanco);
+            border: 1px solid var(--dorado);
+            padding: 0.7rem;
+            font-family: var(--fuente-titulo);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .bg-dark .quick-buy-btn {
+            background-color: transparent;
+        }
+
+        .quick-buy-btn:hover {
+            background-color: var(--dorado);
+            color: var(--negro-profundo);
+        }
+
+        /* --- PEDIDOS PERSONALIZADOS & ENGANCHE --- */
+        .custom-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .custom-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dorado);
+        }
+
+        .custom-info p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .notice-box {
+            border-left: 4px solid var(--dorado);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        .custom-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            padding: 0.8rem;
+            border: 1px solid #444;
+            background: var(--negro-profundo);
+            color: var(--blanco);
+            font-family: var(--fuente-cuerpo);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--dorado);
+        }
+
+        /* --- NOSOTROS --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-img {
+            flex: 1;
+            max-height: 450px;
+            object-fit: cover;
+            border: 1px solid var(--dorado);
+            padding: 0.5rem;
+            background: var(--blanco);
+        }
+
+        /* --- OPINIONES --- */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--negro-profundo);
+            border: 1px solid #222;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .review-stars {
+            color: var(--dorado);
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--gris-texto);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-family: var(--fuente-titulo);
+            font-size: 0.95rem;
+            color: var(--blanco);
+        }
+
+        /* --- CONTACTO --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info-box i {
+            color: var(--dorado);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--dorado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--dorado);
+        }
+
+        .social-links a:hover {
+            background: var(--dorado);
+            color: var(--negro-profundo);
+        }
+
+        /* --- SISTEMA DE CONTROL DE ADMINISTRACIÓN (Simulado para Negocio) --- */
+        #admin-panel {
+            background-color: #f0f0f0;
+            border-top: 3px solid var(--dorado);
+            padding: 3rem 10%;
+        }
+
+        .admin-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .metric-card h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card p {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--negro-profundo);
+        }
+
+        .admin-table-container {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--negro-profundo);
+            color: var(--blanco);
+            font-family: var(--fuente-titulo);
+            font-weight: 400;
+        }
+
+        .status-badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-paid { background: #d4edda; color: #155724; }
+        .status-advance { background: #fff3cd; color: #856404; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--negro-profundo);
+            color: var(--gris-texto);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #222;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVO (MÓVIL) --- */
+        @media (max-width: 968px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                background: var(--negro-profundo);
+                transition: var(--transition);
+                border-bottom: 1px solid var(--dorado);
+            }
+            nav.active { left: 0; }
+            nav ul {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .custom-container, .about-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .about-img { order: -1; }
+            #inicio h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV PRINCIPAL -->
+    <header>
+        <div class="logo">VÁZQUEZ<span>.</span></div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#inicio" class="active">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#personalizados">Personalizados</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-shopping-bag" onclick="alert('Bolsa de compras (Simulada)')"></i>
+        </div>
+    </header>
+
+    <!-- SECCIÓN INICIO (HERO) -->
+    <section id="inicio">
+        <h1>VÁZQUEZ JOYERÍA FINA</h1>
+        <p>Alta joyería artesanal diseñada para perdurar. Piezas exclusivas en Oro, Plata y Gemas Preciosas que reflejan tu esencia con elegancia extrema.</p>
+        <a href="#catalogo" class="btn-gold">Explorar Catálogo</a>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO -->
+    <section id="catalogo">
+        <h2 class="section-title">Nuestra Colección</h2>
+        
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterCategory('todos')">Todos</button>
+            <button class="tab-btn" onclick="filterCategory('anillos')">Anillos</button>
+            <button class="tab-btn" onclick="filterCategory('collares')">Collares</button>
+            <button class="tab-btn" onclick="filterCategory('aretes')">Aretes</button>
+            <button class="tab-btn" onclick="filterCategory('pulseras')">Pulseras</button>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <!-- Los productos se inyectan dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- SECCIÓN PEDIDOS PERSONALIZADOS -->
+    <section id="personalizados" class="bg-dark">
+        <h2 class="section-title" style="color: var(--blanco);">Diseños a la Medida</h2>
+        <div class="custom-container">
+            <div class="custom-info">
+                <h3>Crea la pieza de tus sueños</h3>
+                <p>Nuestros maestros joyeros trabajarán estrechamente contigo para dar vida a esa joya única. Desde la selección de la gema hasta el boceto final, tú tienes el control.</p>
+                
+                <div class="notice-box">
+                    <p style="color: var(--dorado); font-weight: 600; margin-bottom: 0.5rem;"><i class="fas fa-info-circle"></i> POLÍTICA DE ANTICIPO</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 0;">Para comenzar la manufactura de cualquier pieza personalizada, se requiere un **anticipo obligatorio del 50%** del valor cotizado como enganche.</p>
+                </div>
+            </div>
+            
+            <form class="custom-form" id="form-personalizado" onsubmit="registrarPedidoPersonalizado(event)">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" class="form-control" id="cust-nombre" required placeholder="Ej. Mariana Vázquez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" class="form-control" id="cust-email" required placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Pieza e Idea</label>
+                    <textarea class="form-control" id="cust-idea" rows="4" required placeholder="Describe qué pieza deseas (Anillo, collar...), materiales (oro, esmeralda...) y estilo..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Presupuesto Estimado (USD)</label>
+                    <input type="number" class="form-control" id="cust-presupuesto" required placeholder="Ej. 2000">
+                </div>
+                <button type="submit" class="btn-gold" style="width: 100%;">Solicitar Cotización y Dejar Enganche</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECCIÓN NOSOTROS -->
+    <section id="nosotros">
+        <h2 class="section-title">El Arte de Vázquez</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Nacida bajo el estandarte de la excelencia y la sofisticación, la marca **Vázquez** fusiona técnicas tradicionales de orfebrería con las tendencias más vanguardistas del lujo internacional.</p>
+                <p>Cada una de nuestras piezas es seleccionada e inspeccionada minuciosamente. Trabajamos exclusivamente con gemas de origen ético y metales preciosos certificados, asegurando que tu inversión mantenga su valor e impacto generacional.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=600&q=80" alt="Taller de Joyería" class="about-img">
+        </div>
+    </section>
+
+    <!-- SECCIÓN OPINIONES -->
+    <section id="opiniones" class="bg-dark">
+        <h2 class="section-title" style="color: var(--blanco);">Experiencias Vázquez</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"El anillo de compromiso personalizado superó todas las expectativas. El proceso de dejar el 50% de enganche fue transparente y me dio muchísima seguridad durante el diseño."</p>
+                <p class="review-author">- Alejandro V.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Los aretes de esmeralda colombiana tienen un brillo inigualable. El envío rápido me permitió tenerlos listos para la gala de mi empresa."</p>
+                <p class="review-author">- Sofía M.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Una atención al cliente impecable. Te hacen sentir la exclusividad de una marca de lujo en todo momento. Volveré a comprar sin dudarlo."</p>
+                <p class="review-author">- Carlos R.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto Exclusivo</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Atención Digital</h3>
+                        <p>concierge@vazquezjoyeria.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Línea VIP Directa</h3>
+                        <p>+52 (81) 4455-8899</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <h3>Métodos de Pago Premium</h3>
+                        <p>Visa, MasterCard, Amex, Transferencia de Alta Denominación y Criptoactivos.</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div>
+                <!-- Formulario de contacto general -->
+                <form class="custom-form" style="background:#f9f9f9; padding: 2rem; border: 1px solid #eee;" onsubmit="alert('Mensaje enviado con éxito'); event.preventDefault();">
+                    <div class="form-group">
+                        <label style="color:var(--negro-profundo)">Nombre</label>
+                        <input type="text" class="form-control" style="background:var(--blanco); color:var(--negro-profundo)" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="color:var(--negro-profundo)">Mensaje</label>
+                        <textarea class="form-control" style="background:var(--blanco); color:var(--negro-profundo)" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="quick-buy-btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- PANEL INTERNO DE CONTROL DE NEGOCIO (Simulación del Backend) --- -->
+    <section id="admin-panel">
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> Control de Ventas (Vázquez Admin)</h2>
+        <p style="text-align: center; margin-bottom: 2rem; font-size: 0.9rem; color: #555;">Este panel simula el registro en tiempo real de los pedidos, clientes y el cálculo del 50% de enganches / ganancias.</p>
+        
+        <div class="admin-metrics">
+            <div class="metric-card">
+                <h4>Pedidos Totales</h4>
+                <p id="metric-pedidos">2</p>
+            </div>
+            <div class="metric-card">
+                <h4>Ingresos Recaudados (Enganches)</h4>
+                <p id="metric-ganancias">$2,550 USD</p>
+            </div>
+            <div class="metric-card">
+                <h4>Clientes Registrados</h4>
+                <p id="metric-clientes">2</p>
+            </div>
+        </div>
+
+        <div class="admin-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Contacto</th>
+                        <th>Detalle de Pieza</th>
+                        <th>Precio Total</th>
+                        <th>Enganche Cobrado (50%)</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                    <tr>
+                        <td>Laura González</td>
+                        <td>laura@mail.com</td>
+                        <td>Anillo Eternidad Oro Blanco con Rubí</td>
+                        <td>$3,500 USD</td>
+                        <td>$1,750 USD</td>
+                        <td><span class="status-badge status-advance">Enganche Pagado</span></td>
+                    </tr>
+                    <tr>
+                        <td>Roberto Garza</td>
+                        <td>roberto.g@mail.com</td>
+                        <td>Pulsera de Eslabones en Plata con Zafiro (Compra Rápida)</td>
+                        <td>$1,600 USD</td>
+                        <td>$800 USD</td>
+                        <td><span class="status-badge status-advance">Enganche Pagado</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 VÁZQUEZ Joyería Fina. Todos los derechos reservados. Diseñado bajo estándares de Alta Gama.</p>
+    </footer>
+
+    <!-- INTERACTIVIDAD CON JAVASCRIPT -->
+    <script>
+        // --- BASE DE DATOS DE PRODUCTOS ---
+        const productos = [
+            { id: 1, categoria: 'anillos', titulo: 'Anillo Imperial', material: 'Oro Amarillo de 18k y Rubí Central', precio: 2400, img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80' },
+            { id: 2, categoria: 'collares', titulo: 'Gargantilla Suprema', material: 'Plata Esterlina y Esmeralda Tallada', precio: 3100, img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80' },
+            { id: 3, categoria: 'aretes', titulo: 'Pendientes Duquesa', material: 'Oro Blanco con Diamantes e Incrustación de Rubí', precio: 1850, img: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=500&q=80' },
+            { id: 4, categoria: 'pulseras', titulo: 'Brazalete Aureo', material: 'Oro Puro Macizo de 24k con Modelos Texturizados', precio: 4200, img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        // --- SISTEMA DE LOGÍSTICA DE ADMIN (MEMORIA DE SESIÓN) ---
+        let totalPedidos = 2;
+        let totalGananciasRecaudadas = 2550; // Suma de los enganches iniciales de la tabla estática
+        let totalClientes = 2;
+
+        // --- RENDERIZAR PRODUCTOS EN CATÁLOGO ---
+        function renderProducts(lista) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            lista.forEach(prod => {
+                container.innerHTML += `
+                    <div class="product-card" data-category="${prod.categoria}">
+                        <img src="${prod.img}" alt="${prod.titulo}" class="product-img">
+                        <div class="product-info">
+                            <p class="product-category">${prod.categoria}</p>
+                            <h3 class="product-title">${prod.titulo}</h3>
+                            <p class="product-material">${prod.material}</p>
+                            <p class="product-price">$${prod.precio.toLocaleString()} USD</p>
+                            <button class="quick-buy-btn" onclick="compraRapida('${prod.titulo}', ${prod.precio})">
+                                <i class="fas fa-bolt"></i> Compra Rápida (50% Enganche)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- FILTROS DEL CATÁLOGO ---
+        function filterCategory(cat) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase() === cat) btn.classList.add('active');
+                if(cat === 'todos' && btn.textContent === 'Todos') btn.classList.add('active');
+            });
+
+            if (cat === 'todos') {
+                renderProducts(productos);
+            } else {
+                const filtrados = productos.filter(p => p.categoria === cat);
+                renderProducts(filtrados);
+            }
+        }
+
+        // --- ACCIÓN: COMPRA RÁPIDA ---
+        function compraRapida(nombreJoya, precioTotal) {
+            let nombreCliente = prompt("Ingrese su nombre para la Compra Rápida:");
+            let correoCliente = prompt("Ingrese su correo electrónico:");
+            
+            if(nombreCliente && correoCliente) {
+                let enganche = precioTotal * 0.50;
+                alert(`¡Procesando Compra Rápida!\n\nArtículo: ${nombreJoya}\nPrecio Total: $${precioTotal} USD\nEnganche Requerido (50%): $${enganche} USD.\n\nSe ha enviado el enlace de pago seguro a su correo.`);
+                
+                // Actualizar métricas del sistema
+                actualizarSistemaAdmin(nombreCliente, correoCliente, nombreJoya, precioTotal, enganche);
+            }
+        }
+
+        // --- ACCIÓN: PEDIDO PERSONALIZADO ---
+        function registrarPedidoPersonalizado(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('cust-nombre').value;
+            const email = document.getElementById('cust-email').value;
+            const idea = document.getElementById('cust-idea').value;
+            const presupuesto = parseFloat(document.getElementById('cust-presupuesto').value);
+            
+            let enganche = presupuesto * 0.50;
+
+            alert(`Solicitud Registrada Exitosamente en Vázquez Joyería.\n\nPresupuesto Estimado: $${presupuesto} USD.\nEnganche Requerido del 50%: $${enganche} USD.\n\nUn asesor se pondrá en contacto contigo de forma inmediata.`);
+            
+            actualizarSistemaAdmin(nombre, email, `Diseño Especial: ${idea.substring(0,30)}...`, presupuesto, enganche);
+            document.getElementById('form-personalizado').reset();
+        }
+
+        // --- ENRUTADOR DEL PANEL ADMINISTRATIVO (ACTUALIZACIÓN DINÁMICA) ---
+        function actualizarSistemaAdmin(nombre, contacto, detalle, total, enganche) {
+            totalPedidos++;
+            totalClientes++;
+            totalGananciasRecaudadas += enganche;
+
+            // Renderizado en las tarjetas del Dashboard
+            document.getElementById('metric-pedidos').textContent = totalPedidos;
+            document.getElementById('metric-clientes').textContent = totalClientes;
+            document.getElementById('metric-ganancias').textContent = `$${totalGananciasRecaudadas.toLocaleString()} USD`;
+
+            // Agregar fila a la tabla de control
+            const tbody = document.getElementById('admin-table-body');
+            const nuevaFila = document.createElement('tr');
+            nuevaFila.innerHTML = `
+                <td>${nombre}</td>
+                <td>${contacto}</td>
+                <td>${detalle}</td>
+                <td>$${total.toLocaleString()} USD</td>
+                <td>$${enganche.toLocaleString()} USD</td>
+                <td><span class="status-badge status-advance">Enganche Pagado</span></td>
+            `;
+            tbody.appendChild(nuevaFila);
+        }
+
+        // --- MENÚ MÓVIL SCRIPT ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenu.innerHTML = navMenu.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Cerrar menú al hacer clic en un enlace (Móvil)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Inicializar la carga de productos
+        window.onload = () => {
+            renderProducts(productos);
+        };
+    </script>
+</body>
+</html>
